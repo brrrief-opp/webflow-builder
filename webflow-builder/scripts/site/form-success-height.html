@@ -1,0 +1,9 @@
+<!-- Куда: Site settings → Custom code → Footer code. Правила — references/forms.md, «Сообщение об успехе». Вставлять целиком, без изменений. -->
+<script>
+/* Сообщение об успехе формы — той же высоты, что форма: высота формы запоминается в момент отправки.
+   Работает для всех Form Block сайта. В Designer: у form-success-content min-height: inherit. */
+document.addEventListener('submit', e => {
+  const done = e.target.closest('.w-form')?.querySelector('.w-form-done');
+  if (done) done.style.minHeight = e.target.offsetHeight + 'px';
+}, true);
+</script>

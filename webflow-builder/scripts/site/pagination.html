@@ -1,0 +1,97 @@
+<!-- Куда: Page settings страницы-списка → Before </body> tag (на нескольких страницах — Site settings → Footer code). Правила — references/pagination.md. Вставлять целиком, без изменений. -->
+<script>
+/* Пагинация CMS-списков: номера страниц поверх нативной пагинации Webflow.
+   Collection List Wrapper: атрибут data-pagination; в Settings списка — Paginate items + Show page count. */
+(() => {
+  const MAX_NUMBERS = 7;               // больше страниц — номера с многоточием
+  const PREV = '←', NEXT = '→';        // содержимое стрелок — по макету
+  const LABELS = { nav: 'Страницы списка', prev: 'Предыдущая страница', next: 'Следующая страница', page: 'Страница ' };
+
+  const wraps = [...document.querySelectorAll('[data-pagination]')];
+
+  const pageKey = native => {
+    const a = native && native.querySelector('a[href*="_page="]');
+    if (!a) return null;
+    return [...new URL(a.href, location.href).searchParams.keys()].find(k => k.endsWith('_page')) || null;
+  };
+
+  const hrefFor = (url, key, n) => {
+    const u = new URL(url, location.href);
+    if (n === 1) u.searchParams.delete(key); else u.searchParams.set(key, n);
+    return u.pathname + u.search;
+  };
+
+  const numbers = (current, total) => {
+    if (total <= MAX_NUMBERS) return Array.from({ length: total }, (_, i) => i + 1);
+    const set = new Set([1, total, current - 1, current, current + 1]);
+    const list = [...set].filter(n => n >= 1 && n <= total).sort((a, b) => a - b);
+    const out = [];
+    list.forEach((n, i) => { if (i && n - list[i - 1] > 1) out.push('…'); out.push(n); });
+    return out;
+  };
+
+  const el = (tag, cls, attrs = {}, text = '') => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v));
+    if (text) e.textContent = text;
+    return e;
+  };
+
+  const build = (wrap, url) => {
+    wrap.querySelector('.pagination')?.remove();
+    const native = wrap.querySelector('.w-pagination-wrapper');
+    const key = pageKey(native);
+    const countEl = native && native.querySelector('.w-page-count');
+    if (!native || !key || !countEl) return;            // одна страница или нет page count — ничего не делаем
+    const total = parseInt(countEl.textContent.split('/')[1], 10);
+    if (!(total > 1)) return;
+    const current = Math.min(Math.max(parseInt(new URL(url, location.href).searchParams.get(key) || '1', 10) || 1, 1), total);
+
+    const nav = el('nav', 'pagination', { 'aria-label': LABELS.nav });
+    if (current > 1) nav.append(el('a', 'pagination-arrow', { href: hrefFor(url, key, current - 1), 'aria-label': LABELS.prev, rel: 'prev' }, PREV));
+    numbers(current, total).forEach(n => {
+      if (n === '…') return nav.append(el('span', 'pagination-ellipsis', { 'aria-hidden': 'true' }, '…'));
+      const a = el('a', 'pagination-link' + (n === current ? ' is-current' : ''), { href: hrefFor(url, key, n), 'aria-label': LABELS.page + n }, String(n));
+      if (n === current) a.setAttribute('aria-current', 'page');
+      nav.append(a);
+    });
+    if (current < total) nav.append(el('a', 'pagination-arrow', { href: hrefFor(url, key, current + 1), 'aria-label': LABELS.next, rel: 'next' }, NEXT));
+
+    native.style.display = 'none';
+    native.after(nav);
+  };
+
+  const load = async (href, push) => {
+    const res = await fetch(href);
+    if (!res.ok) { location.href = href; return; }
+    const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+    const fresh = [...doc.querySelectorAll('[data-pagination]')];
+    wraps.forEach((wrap, i) => {
+      const f = fresh[i];
+      if (!f) return;
+      const items = wrap.querySelector('.w-dyn-items'), fItems = f.querySelector('.w-dyn-items');
+      const native = wrap.querySelector('.w-pagination-wrapper'), fNative = f.querySelector('.w-pagination-wrapper');
+      if (items && fItems) items.replaceWith(fItems);
+      if (native && fNative) native.replaceWith(fNative);
+      build(wrap, href);
+    });
+    if (push) history.pushState({ pagination: true }, '', href);
+    try { window.Webflow && Webflow.require && Webflow.require('ix2') && Webflow.require('ix2').init(); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('pagination:update'));
+  };
+
+  wraps.forEach(wrap => {
+    build(wrap, location.href);
+    wrap.addEventListener('click', async e => {
+      const a = e.target.closest('.pagination a[href]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      await load(a.getAttribute('href'), true);
+      wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  window.addEventListener('popstate', () => { if (wraps.length) load(location.pathname + location.search, false); });
+})();
+</script>

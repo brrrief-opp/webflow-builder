@@ -1,0 +1,30 @@
+<!-- Куда: Site settings → Custom code → Footer code. Правила — references/interactions.md, «Навбар прячется при скролле вниз». Вставлять целиком, без изменений. -->
+<script>
+/* Навбар прячется при скролле вниз и появляется при скролле вверх.
+   Navbar wrapper: атрибут data-navbar-scroll (пусто — offset = высота навбара, 0 — без offset, число — offset в px).
+   В Designer: Transition transform у navbar, комбо navbar.is-hidden — translateY(-100%). */
+(() => {
+  const nav = document.querySelector('[data-navbar-scroll]');
+  if (!nav) return;
+  const raw = nav.getAttribute('data-navbar-scroll');
+  const offset = () => (raw === null || raw === '' ? nav.offsetHeight : parseFloat(raw) || 0);
+  const DELTA = 5; // мелкое дрожание скролла (тачпад) не переключает навбар
+  let last = Math.max(scrollY, 0), hidden = false, ticking = false;
+
+  const set = hide => { if (hide !== hidden) { nav.classList.toggle('is-hidden', hide); hidden = hide; } };
+
+  const update = () => {
+    ticking = false;
+    const y = Math.max(scrollY, 0); // iOS при оттягивании даёт отрицательный scrollY
+    // открыт бургер или фокус с клавиатуры внутри навбара — навбар не прячется
+    if (nav.querySelector('.w-nav-button.w--open') || nav.contains(document.activeElement) && document.activeElement !== document.body) {
+      set(false); last = y; return;
+    }
+    if (Math.abs(y - last) < DELTA) return;
+    set(y > last && y > offset()); // вниз — прячется только после offset; вверх — показывается сразу
+    last = y;
+  };
+
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+})();
+</script>

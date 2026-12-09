@@ -1,0 +1,167 @@
+<!-- Куда: Code Embed «формы» в компоненте global-styles, рядом с fluid rem. Правила — references/forms.md, «CSS-шаблон». Вставлять целиком, без изменений. -->
+<style>
+/* ---------- Плейсхолдер исчезает при фокусе ---------- */
+input::placeholder,
+textarea::placeholder {
+  transition: color 0.4s ease-in-out;
+}
+input:focus::placeholder,
+textarea:focus::placeholder {
+  color: transparent;
+}
+
+/* ---------- Подпись, скрытая визуально (для скринридеров остаётся) ---------- */
+.form-label.is-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Пилюли ---------- */
+/* Выбранная */
+.form-pill-input:checked ~ .form-pill-label {
+  background-color: var(--colors--selected);
+  border-color: var(--colors--selected);
+  color: var(--colors--selected-text);
+}
+/* Hover на выбранной */
+.form-pill-input:checked ~ .form-pill-label:hover {
+  background-color: var(--colors--selected-hover);
+  border-color: var(--colors--selected-hover);
+}
+/* Фокус с клавиатуры: input скрыт, поэтому рамку получает подпись */
+.form-pill-input:focus-visible ~ .form-pill-label {
+  outline: 0.125rem solid var(--colors--accent);
+  outline-offset: 0.125rem;
+}
+
+/* ---------- Чекбокс согласия или рассылки: кастомный на нативном input ---------- */
+/* Размер, рамка (Colors/border) и фон (Colors/surface) — в Designer, у класса form-checkbox-input */
+.form-checkbox-input {
+  appearance: none;
+  -webkit-appearance: none;
+  display: grid;
+  place-content: center;
+  border-radius: var(--sizes--radius-small);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+/* Галочка: уголок из двух рамок, повёрнутый на 45° — цвет из Variables, без картинки */
+.form-checkbox-input::before {
+  content: "";
+  width: 0.625rem;
+  height: 0.3125rem;
+  border-left: 0.125rem solid var(--colors--on-accent);
+  border-bottom: 0.125rem solid var(--colors--on-accent);
+  transform: translateY(-0.0625rem) rotate(-45deg) scale(0);
+  transition: transform 0.15s ease;
+}
+.form-checkbox-input:checked {
+  background-color: var(--colors--accent);
+  border-color: var(--colors--accent);
+}
+.form-checkbox-input:checked::before {
+  transform: translateY(-0.0625rem) rotate(-45deg) scale(1);
+}
+.form-checkbox-input:focus-visible {
+  outline: 0.125rem solid var(--colors--accent);
+  outline-offset: 0.125rem;
+}
+
+/* ---------- Textarea ---------- */
+.form-textarea {
+  resize: none;
+  overscroll-behavior: contain; /* прокрутка внутри поля не прокручивает страницу */
+}
+
+/* Скроллбар: Chrome, Safari, Edge */
+.form-textarea::-webkit-scrollbar {
+  width: 0.875rem;
+}
+.form-textarea::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 0.75rem 0; /* отступ сверху и снизу, чтобы не резалось скруглением */
+}
+.form-textarea::-webkit-scrollbar-thumb {
+  background-color: var(--colors--text);
+  border-radius: var(--sizes--radius-round);
+  border: 0.3125rem solid transparent; /* делает полоску тоньше и отодвигает от края */
+  background-clip: content-box;
+  min-height: 3.75rem;
+}
+.form-textarea::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Скроллбар: Firefox.
+   @supports обязателен: Chrome 121+ тоже понимает scrollbar-color и scrollbar-width,
+   и если они до него дойдут, он перестанет применять ::-webkit-scrollbar выше. */
+@supports (-moz-appearance: none) {
+  .form-textarea {
+    scrollbar-width: thin;
+    scrollbar-color: var(--colors--text) transparent;
+  }
+}
+
+/* ---------- Select ---------- */
+/* Все браузеры: без системного вида закрытого поля; стрелка — свой form-select-icon */
+.form-select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  cursor: pointer;
+}
+/* Плейсхолдер: выбран первый пункт с пустым значением */
+.form-select:has(option[value=""]:checked) {
+  color: var(--colors--muted);
+}
+/* Firefox: системный список наследует цвет поля — без этой строки серый цвет плейсхолдера переходит на все пункты */
+.form-select option {
+  color: var(--colors--text);
+}
+
+/* Chrome и Edge 135+, Safari 27+: оформляется и выпадающий список.
+   В Firefox блок не срабатывает — список остаётся системным, поле и стрелка кастомные. */
+@supports (appearance: base-select) {
+  .form-select,
+  .form-select::picker(select) {
+    appearance: base-select;
+  }
+  .form-select::picker-icon {
+    display: none; /* системная стрелка; своя — form-select-icon */
+  }
+  .form-select::picker(select) {
+    margin-top: 0.5rem;
+    padding: 0.25rem;
+    background-color: var(--colors--surface);
+    color: var(--colors--text);
+    border: 1px solid var(--colors--border);
+    border-radius: var(--sizes--radius-medium);
+  }
+  .form-select option {
+    padding: 0.75rem 1rem;
+    border-radius: var(--sizes--radius-small);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .form-select option:hover,
+  .form-select option:focus-visible {
+    background-color: var(--colors--surface-hover);
+  }
+  .form-select option:checked {
+    background-color: var(--colors--selected);
+    color: var(--colors--selected-text);
+  }
+  .form-select option::checkmark {
+    display: none; /* выбранный пункт и так выделен фоном */
+  }
+  .form-select option[value=""] {
+    display: none; /* плейсхолдер в открытом списке не показываем */
+  }
+}
+</style>
