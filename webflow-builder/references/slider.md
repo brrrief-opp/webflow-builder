@@ -2,14 +2,29 @@
 
 Слайдеры и карусели (отзывы, логотипы, карточки) делаются на [Splide](https://splidejs.com): лёгкая библиотека без зависимостей, с управлением с клавиатуры и aria-разметкой. Только если слайдер есть в макете или его попросил владелец.
 
-## Структура
+## Готовый блок
+
+В Brrrief Starter на главной — рабочая секция «Отзывы» со слайдером. Новый слайдер начинается с её копии: скопируй секцию (или `testimonials-slider` целиком), переименуй классы блока под свой (`testimonials` → `cases` и т.д.) и замени карточку.
 
 ```
-<блок>-slider [data-slider]   ← Div Block, корень (testimonials-slider)
-└─ splide__track
-   └─ splide__list
-      └─ splide__slide ×N      ← внутри — карточка блока (testimonial-card)
+section.section #testimonials
+└─ container-main > padding-main
+   └─ testimonials                      ← flex column, gap 3rem
+      ├─ testimonials-head              ← section-label + h2
+      └─ testimonials-slider [data-slider]
+         └─ splide__track
+            └─ splide__list
+               └─ splide__slide ×N
+                  └─ testimonial-card   ← фон Colors/surface, Sizes/radius-medium, height 100%
+                     ├─ testimonial-card-text    ← Blockquote (отзывы — в Quote), Typography/text-20
+                     └─ testimonial-card-author
+                        ├─ testimonial-card-title  ← имя
+                        └─ testimonial-card-label  ← должность, Colors/muted
 ```
+
+Карточки в слайдере одной высоты: у слайдов Splide растягивает их по высоте ряда, у карточки `height: 100%`.
+
+## Структура
 
 - `splide__track`, `splide__list`, `splide__slide` — родные классы библиотеки (`naming.md`). Своих стилей у них нет, кроме общего embed: оформление слайда — классом карточки внутри.
 - Корень — класс блока с окончанием `-slider` и атрибут `data-slider`. Класс `splide` в Designer не ставится: скрипт находит слайдер по атрибуту и сам добавляет ему `splide` перед запуском.
@@ -29,7 +44,7 @@ Gap и число слайдов — по макету; значения в rem.
 
 - **Скрипт** — `scripts/site/slider.html`, Site settings → Custom code → Footer code. Грузит Splide 4.1.4 с jsDelivr только на страницах, где есть `[data-slider]`; на остальных ничего не загружается.
 - **Стили** — `scripts/site/slider-styles.html`, отдельный Code Embed «слайдер» в компоненте `global-styles`. В нём: раскладка слайдов в ряд до запуска и на холсте Designer, стрелки и точки (их создаёт скрипт, в Designer их нет — поэтому стили в embed, цвета из Variables), hover только на устройствах с курсором шире 767.
-- **Utility:** пример слайдера с классами `splide__*` — чтобы Clean up их не удалил.
+- Если на сайте после правок не осталось ни одного слайдера, классы `splide__*` удалит Clean up — это нормально: при следующем слайдере их принесёт копия блока из Starter.
 
 ## Проверка на webflow.io
 
