@@ -4,6 +4,16 @@
 .splide__track { overflow: hidden; }
 .splide__list { display: flex; margin: 0; padding: 0; list-style: none; }
 .splide__slide { flex-shrink: 0; }
+/* Ширина и gap до запуска — как в настройках по умолчанию (3 / 2 / 1). После запуска их задаёт Splide */
+[data-slider]:not(.is-initialized) .splide__list { gap: 1.5rem; }
+[data-slider]:not(.is-initialized) .splide__slide { width: calc((100% - 3rem) / 3); }
+@media screen and (max-width: 991px) {
+  [data-slider]:not(.is-initialized) .splide__slide { width: calc((100% - 1.5rem) / 2); }
+}
+@media screen and (max-width: 767px) {
+  [data-slider]:not(.is-initialized) .splide__list { gap: 1rem; }
+  [data-slider]:not(.is-initialized) .splide__slide { width: 100%; }
+}
 
 /* ---------- Стрелки и точки создаёт скрипт: порядок — трек, стрелки, точки ---------- */
 [data-slider].is-initialized { display: flex; flex-direction: column; }
