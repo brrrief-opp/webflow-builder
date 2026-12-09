@@ -16,8 +16,7 @@ section.section #faq
         ├ button.faq-question [data-accordion-toggle] type="button" aria-expanded="false"
         │ ├ span                     текст вопроса
         │ └ faq-icon [data-accordion-icon]
-        │   ├ faq-icon-line
-        │   └ faq-icon-line.is-vertical
+        │   └ Code Embed: SVG «+» (stroke currentColor)
         └ div [data-accordion-panel] без класса
           └ faq-answer-inner         overflow hidden — ровно один дочерний элемент панели
             └ p.faq-answer-text
@@ -26,7 +25,11 @@ section.section #faq
 - Вопрос — настоящий `<button>`, не Link Block и не div: так он работает с клавиатуры и читается скринридером. В Designer это DOM Element с тегом `button`. Через MCP `<button>` в `data_whtml_builder` превращается в Link — собирай кнопку через `data_element_builder` (type `DOM`, `dom_tag: button`) или копируй со Starter.
 - Ответы — текстом в HTML, не подгружаются скриптом. Без скрипта и на холсте Designer все ответы открыты — их удобно править.
 - Hover — только у кнопки вопроса и только на десктопе (`@media (hover: hover) and (min-width: 768px)`), меняет цвет на `--colors--accent`. Строка ответа не реагирует.
-- Иконка «+» из двух линий; при открытии `[data-accordion-icon]` поворачивается на 45° и становится «×». Другая иконка — любой элемент с `data-accordion-icon`.
+- Иконка «+» — SVG в Code Embed внутри `faq-icon`, цвет `currentColor` (берётся у кнопки). Не собирай её из div-линий: на холсте Designer такие линии видны как чёрный квадрат. При открытии `[data-accordion-icon]` поворачивается на 45° и становится «×». Другая иконка — любой элемент с `data-accordion-icon`.
+
+```
+<svg viewBox="0 0 20 20" fill="none" aria-hidden="true" style="display:block;width:1.25rem;height:1.25rem"><path d="M10 1v18M1 10h18" stroke="currentColor" stroke-width="2"/></svg>
+```
 - Если вопросов много и это главная тема страницы — добавь JSON-LD `FAQPage` в настройки страницы с теми же вопросами и ответами.
 
 ## Атрибуты
