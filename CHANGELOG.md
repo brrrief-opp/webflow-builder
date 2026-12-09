@@ -1,5 +1,10 @@
 # Изменения
 
+## v42 — 2026-12-10
+
+- В Brrrief Starter на главной — рабочая секция «Отзывы» со слайдером Splide и названными классами (`testimonials`, `testimonials-slider`, `testimonial-card` и элементы). `slider.md`: раздел «Готовый блок» — новый слайдер начинается с копии этой секции.
+- `slider-styles.html`: до запуска Splide и на холсте Designer слайды имеют ширину и gap настроек по умолчанию (3 / 2 / 1).
+
 ## v41 — 2026-12-10
 
 - Слайдер на Splide: `references/slider.md` (структура, настройки через `data-slider`, проверка), `scripts/site/slider.html` (Footer code; Splide 4.1.4 грузится с jsDelivr только на страницах со слайдером), `scripts/site/slider-styles.html` (embed в `global-styles`).
