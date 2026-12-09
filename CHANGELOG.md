@@ -1,5 +1,11 @@
 # Изменения
 
+## v43 — 2026-12-10
+
+- Аккордеон «Вопросы и ответы»: `references/accordion.md`, `scripts/site/accordion.html` (Footer code), `scripts/site/accordion-styles.html` (embed в `global-styles`). Атрибуты `data-accordion`, `-item`, `-toggle`, `-panel`, `-icon`, `-open`; вопрос — `<button>`, анимация высоты на CSS, закрытые ответы `inert`.
+- В Brrrief Starter на главной — рабочая секция `#faq` с классами `faq`, `faq-head`, `faq-list`, `faq-item`, `faq-question`, `faq-icon`, `faq-answer-inner`, `faq-answer-text`.
+- `naming.md`: `data-accordion`. `checklist.md`: пункт про FAQ вместо Dropdown/Tabs; в пункте про слайдер — ссылка на готовый блок вместо страницы Utility.
+
 ## v42 — 2026-12-10
 
 - В Brrrief Starter на главной — рабочая секция «Отзывы» со слайдером Splide и названными классами (`testimonials`, `testimonials-slider`, `testimonial-card` и элементы). `slider.md`: раздел «Готовый блок» — новый слайдер начинается с копии этой секции.
