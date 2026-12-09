@@ -1,0 +1,37 @@
+<!-- Куда: Site settings → Custom code → Footer code. Правила — references/slider.md, «Код». Вставлять целиком, без изменений. -->
+<script>
+/* Слайдеры Splide: каждый элемент с атрибутом data-slider.
+   Splide (JS и базовый CSS) грузится с CDN, только если на странице есть слайдер.
+   Настройки — JSON в значении атрибута: data-slider='{"perPage":4,"pagination":true}'. Пусто — настройки по умолчанию. */
+(() => {
+  const sliders = document.querySelectorAll('[data-slider]');
+  if (!sliders.length) return;
+  const VERSION = '4.1.4';
+  const CDN = 'https://cdn.jsdelivr.net/npm/@splidejs/splide@' + VERSION + '/dist';
+  const DEFAULTS = {
+    perPage: 3, perMove: 1, gap: '1.5rem', speed: 500, arrows: true, pagination: false,
+    breakpoints: { 991: { perPage: 2 }, 767: { perPage: 1, gap: '1rem' } },
+    i18n: { prev: 'Предыдущий слайд', next: 'Следующий слайд', first: 'К первому слайду', last: 'К последнему слайду',
+      slideX: 'Слайд %s', pageX: 'Страница %s', carousel: 'карусель', slide: 'слайд', select: 'Выберите слайд' }
+  };
+
+  const css = document.createElement('link');
+  css.rel = 'stylesheet';
+  css.href = CDN + '/css/splide-core.min.css';
+  document.head.appendChild(css);
+
+  const mount = el => {
+    let opts = {};
+    const raw = el.getAttribute('data-slider');
+    if (raw) { try { opts = JSON.parse(raw); } catch (e) { console.warn('data-slider: ошибка в JSON настроек', el); } }
+    el.classList.add('splide'); // Splide ищет трек и список только внутри корня с классом splide
+    const settings = Object.assign({}, DEFAULTS, opts, { breakpoints: Object.assign({}, DEFAULTS.breakpoints, opts.breakpoints) });
+    el.splide = new Splide(el, settings).mount();
+  };
+
+  const js = document.createElement('script');
+  js.src = CDN + '/js/splide.min.js';
+  js.onload = () => sliders.forEach(mount);
+  document.head.appendChild(js);
+})();
+</script>

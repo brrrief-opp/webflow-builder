@@ -1,0 +1,52 @@
+<!-- Куда: Code Embed «слайдер» в компоненте global-styles, рядом с fluid rem. Правила — references/slider.md, «Код». Вставлять целиком, без изменений. -->
+<style>
+/* ---------- До запуска Splide и на холсте Designer: слайды в ряд ---------- */
+.splide__track { overflow: hidden; }
+.splide__list { display: flex; margin: 0; padding: 0; list-style: none; }
+.splide__slide { flex-shrink: 0; }
+
+/* ---------- Стрелки и точки создаёт скрипт: порядок — трек, стрелки, точки ---------- */
+[data-slider].is-initialized { display: flex; flex-direction: column; }
+[data-slider] .splide__track { order: 1; }
+.splide__arrows { order: 2; display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1.5rem; }
+.splide__pagination { order: 3; display: flex; justify-content: center; gap: 0.5rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+
+/* ---------- Стрелка ---------- */
+.splide__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 1px solid var(--colors--border);
+  border-radius: var(--sizes--radius-round);
+  background-color: transparent;
+  color: var(--colors--text);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.splide__arrow svg { width: 1rem; height: 1rem; fill: currentColor; }
+.splide__arrow--prev svg { transform: scaleX(-1); }
+.splide__arrow:disabled { opacity: 0.4; cursor: default; }
+.splide__arrow:focus-visible { outline: 0.125rem solid var(--colors--accent); outline-offset: 0.125rem; }
+
+/* ---------- Точки ---------- */
+.splide__pagination__page {
+  width: 0.5rem;
+  height: 0.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--sizes--radius-round);
+  background-color: var(--colors--border);
+  cursor: pointer;
+}
+.splide__pagination__page.is-active { background-color: var(--colors--text); }
+.splide__pagination__page:focus-visible { outline: 0.125rem solid var(--colors--accent); outline-offset: 0.125rem; }
+
+/* ---------- Hover — только с курсором и не на мобильных ---------- */
+@media (hover: hover) and (min-width: 768px) {
+  .splide__arrow:not(:disabled):hover { background-color: var(--colors--surface-hover); }
+  .splide__pagination__page:not(.is-active):hover { background-color: var(--colors--muted); }
+}
+</style>
