@@ -23,7 +23,7 @@
 | Медиа | `image-cover` (100% и object-fit: cover); `image-zoom-wrap` — обёртка картинки с hover-масштабом (`interactions.md`). Картинка в карточке: есть масштаб при наведении — `image-zoom-wrap` > `image-cover`; нет — `<блок>-image` (`post-card-image`) |
 | CMS-списки | `<блок>-list-wrapper` → `<блок>-list` → `<блок>-item` → карточка в единственном числе (`posts-list`, `posts-item`, `post-card`); Rich Text — `rich-text` (свой класс по блоку, только если оформление отличается) |
 | Блоки | `блок-элемент` через дефис: `about-intro`, `services-card-title`, `services-card-icon`; окончания элементов — только из словаря ниже |
-| Библиотеки | родные классы: `splide__track`, `splide__list`, `splide__slide` и т.д. |
+| Библиотеки | родные классы: `splide__track`, `splide__list`, `splide__slide` и т.д. (слайдер — `slider.md`) |
 
 Утилит прозрачности текста нет: второстепенный текст — это цвет из переменной (`Colors/muted`), а не `opacity`. Так одна задача решается одним способом.
 
@@ -47,6 +47,7 @@
 | `-icon` | иконка | `-svg`, `-symbol` |
 | `-visual` | декоративная графика, не фото | `-illustration`, `-decor` |
 | `-wrap` | обёртка: рамка, обрезка, позиционирование | `-wrapper`, `-container`, `-holder` |
+| `-slider` | корень слайдера Splide (`slider.md`) | `-carousel`, `-swiper` |
 
 **Исключение — CMS:** обёртка Collection list называется `<блок>-list-wrapper` (так её называет Webflow, см. словарь выше). Во всех остальных местах — `-wrap`.
 
@@ -160,6 +161,7 @@ Gap — это раскладка самого блока, поэтому у э�
 | `data-pagination` | Список CMS с пагинацией | Скрипт пагинации (`pagination.md`) |
 | `data-image-zoom` | Карточка-ссылка с картинкой в `image-zoom-wrap` | Триггер анимации `image-zoom-hover` (`interactions.md`) |
 | `data-current-year` | Text Span с годом в футере | Скрипт подставляет текущий год (`structure.md`) |
+| `data-slider` | Корень слайдера (`<блок>-slider`) | Скрипт Splide; значение — JSON настроек (`slider.md`) |
 
 ## Где лежат остальные правила именования
 
