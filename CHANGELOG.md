@@ -1,5 +1,11 @@
 # Изменения
 
+## v41 — 2026-12-10
+
+- Слайдер на Splide: `references/slider.md` (структура, настройки через `data-slider`, проверка), `scripts/site/slider.html` (Footer code; Splide 4.1.4 грузится с jsDelivr только на страницах со слайдером), `scripts/site/slider-styles.html` (embed в `global-styles`).
+- `naming.md`: окончание `-slider`, атрибут `data-slider`. В `SKILL.md` и `checklist.md` — ссылки и пункт проверки.
+- Проверено на brrrief-starter.webflow.io: стрелки, точки, JSON-настройки, на страницах без слайдера Splide не грузится.
+
 ## v40 — 2026-12-09
 
 - Скрипты вынесены из справочников в отдельные файлы: `scripts/browser/` (9 проверок для агента) и `scripts/site/` (6 фрагментов кода для Webflow). Код перенесён без изменений; в начале каждого файла — где запускать или куда вставлять.
