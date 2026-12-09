@@ -1,0 +1,35 @@
+<!-- Куда: Site settings → Custom code → Footer code. Правила — references/accordion.md, «Код». Вставлять целиком, без изменений. -->
+<script>
+/* Аккордеон: список с атрибутом data-accordion.
+   Внутри: data-accordion-item > кнопка data-accordion-toggle + панель data-accordion-panel (у панели один дочерний элемент).
+   data-accordion="multiple" — можно открыть несколько; по умолчанию открыт один. data-accordion-open на item — открыт при загрузке.
+   Ответы — текстом в HTML: без скрипта и на холсте они открыты. */
+(() => {
+  const set = (item, open) => {
+    const btn = item.querySelector('[data-accordion-toggle]');
+    const panel = item.querySelector('[data-accordion-panel]');
+    btn.setAttribute('aria-expanded', open);
+    panel.setAttribute('aria-hidden', !open);
+    panel.inert = !open; // ссылки внутри закрытого ответа не ловят фокус
+    item.classList.toggle('is-open', open);
+  };
+  document.querySelectorAll('[data-accordion]').forEach((list, n) => {
+    const multiple = list.getAttribute('data-accordion') === 'multiple';
+    const items = [...list.querySelectorAll('[data-accordion-item]')]
+      .filter(item => item.querySelector('[data-accordion-toggle]') && item.querySelector('[data-accordion-panel]'));
+    items.forEach((item, i) => {
+      const btn = item.querySelector('[data-accordion-toggle]');
+      const panel = item.querySelector('[data-accordion-panel]');
+      if (!panel.id) panel.id = 'accordion-' + n + '-' + i;
+      btn.setAttribute('aria-controls', panel.id);
+      set(item, item.hasAttribute('data-accordion-open'));
+      btn.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') !== 'true';
+        if (open && !multiple) items.forEach(other => other !== item && set(other, false));
+        set(item, open);
+      });
+    });
+    list.classList.add('is-initialized');
+  });
+})();
+</script>

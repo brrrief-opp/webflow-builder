@@ -1,0 +1,18 @@
+<!-- Куда: Code Embed «аккордеон» в компоненте global-styles, рядом со слайдером. Правила — references/accordion.md, «Код». Вставлять целиком, без изменений. -->
+<style>
+/* Аккордеон [data-accordion]. До запуска скрипта и на холсте ответы открыты */
+[data-accordion].is-initialized [data-accordion-panel] { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s ease; }
+[data-accordion].is-initialized .is-open > [data-accordion-panel] { grid-template-rows: 1fr; }
+[data-accordion-panel] > * { min-height: 0; overflow: hidden; }
+[data-accordion-toggle] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+[data-accordion-toggle]:focus-visible { outline: 2px solid var(--colors--accent); outline-offset: 4px; }
+[data-accordion-icon] { transition: transform 0.3s ease; }
+[data-accordion-toggle][aria-expanded="true"] [data-accordion-icon] { transform: rotate(45deg); }
+@media (hover: hover) and (min-width: 768px) {
+  [data-accordion-toggle] { transition: color 0.2s ease; }
+  [data-accordion-toggle]:hover { color: var(--colors--accent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-accordion-panel], [data-accordion-icon] { transition: none !important; }
+}
+</style>
