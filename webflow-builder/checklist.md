@@ -69,6 +69,7 @@
 - [ ] На мобильных брейкпоинтах hover-эффектов нет: у hover-интеракций Conditional playback Mobile landscape и Mobile portrait — No animation; hover-состояния классов на Mobile landscape сброшены к базовым значениям.
 - [ ] Анимации названы по смыслу, нет автоимён вроде `Mouse Hover 2`.
 - [ ] Фиксированный навбар: прятание при скролле вниз сделано (или владелец от него отказался) по `references/interactions.md`; `navbar.is-hidden` на странице Utility; при открытом бургере и фокусе внутри навбар не прячется.
+- [ ] Слайдеры — на Splide по `references/slider.md`: корень `<блок>-slider` с `data-slider`, внутри `splide__track` > `splide__list` > `splide__slide`; скрипт в Footer code, стили в embed `global-styles`; стрелки работают с клавиатуры, число слайдов на 991/767 по макету, классы `splide__*` на странице Utility.
 
 ## CMS
 - [ ] Поля разложены по нативным группам в порядке секций шаблона; последние группы — SEO и Settings.

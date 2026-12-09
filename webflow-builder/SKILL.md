@@ -84,6 +84,7 @@ description: Собирает и чистит сайты в Webflow по лич�
 | `references/variables.md` | Создание и использование Variables |
 | `references/cms.md` | Проектирование коллекций и шаблонов |
 | `references/seo.md` | Два этапа SEO (базовый и по данным клиента), заголовки, alt, формулы title и description, noindex, JSON-LD, скорость первого экрана, редиректы при переносе, мультиязычность, настройки сайта |
+| `references/slider.md` | Слайдеры и карусели на Splide: структура, настройки через `data-slider`, код |
 | `references/pagination.md` | Пагинация CMS-списков (блог больше 30 записей): настройка и код |
 | `references/interactions.md` | Hover-состояния, встроенный GSAP, код анимаций, масштаб картинки в карточках, навбар при скролле |
 | `references/browser.md` | Designer в браузере: чтение холста, аудит SEO и ссылок опубликованного сайта, горизонтальный скролл, вес картинок, проверка кастомного кода, проверка редиректов, сборка вставкой, привязка Variables, тонкости интерфейса (сами скрипты — `scripts/browser/`) |
@@ -94,7 +95,7 @@ description: Собирает и чистит сайты в Webflow по лич�
 Код лежит отдельными файлами, в справочниках — только ссылки на них и правила.
 
 - `scripts/browser/` — проверки, которые ты сам запускаешь в браузере (Designer или опубликованный сайт): `dump.js`, `canvas-tree.js`, `text-divs.js`, `seo-audit.js`, `overflow.js`, `images.js`, `check-redirects.js`, `form-success-check.js`, `clipboard-paste.js`. В начале каждого файла — где запускать, как вызвать и что вернёт.
-- `scripts/site/` — код, который вставляется в Webflow (Custom code и Code Embed): `fluid-rem.html`, `forms-styles.html`, `form-success-height.html`, `navbar-scroll.html`, `current-year.html`, `pagination.html`. В первой строке — куда вставлять.
+- `scripts/site/` — код, который вставляется в Webflow (Custom code и Code Embed): `fluid-rem.html`, `forms-styles.html`, `form-success-height.html`, `navbar-scroll.html`, `current-year.html`, `pagination.html`, `slider.html`, `slider-styles.html`. В первой строке — куда вставлять.
 
 Файл выполняется и вставляется **целиком и без изменений**: не перепечатывай код по памяти и не сокращай его. Меняются только настройки, которые сам файл называет настройками (например, `MAX_NUMBERS` в пагинации). Если скрипт нужно исправить — исправь файл и предложи владельцу внести правку в скилл.
 
