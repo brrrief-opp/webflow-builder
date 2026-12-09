@@ -1,5 +1,9 @@
 # Изменения
 
+## v44 — 2026-12-10
+
+- Иконка «+» аккордеона — SVG в Code Embed вместо двух div-линий: на холсте Designer линии выглядели как чёрный квадрат. Классы `faq-icon-line` и `is-vertical` удалены (Starter и `accordion.md`).
+
 ## v43 — 2026-12-10
 
 - Аккордеон «Вопросы и ответы»: `references/accordion.md`, `scripts/site/accordion.html` (Footer code), `scripts/site/accordion-styles.html` (embed в `global-styles`). Атрибуты `data-accordion`, `-item`, `-toggle`, `-panel`, `-icon`, `-open`; вопрос — `<button>`, анимация высоты на CSS, закрытые ответы `inert`.
